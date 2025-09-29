@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOKSKY</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Dancing+Script:wght@400..700&family=Playwrite+RO:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+        *{
+            padding: 0;
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+
+        }
+        .nav-bar{
+            background-color: #FD6569;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 10px;
+            padding-left: 20px;
+         }
+            
+         .book-container,h1{
+
+            color: #FD6569;
+            font-weight: 500;
+        }
+        
+        .book-container,button{
+            padding: 7px;
+            margin: 10px;
+            background-color: #ff2930;
+            outline: none;
+            background: none;
+            border: none;
+            background-color: #ff2930;
+            border-radius: 10px;
+            border: #FD6569 1px solid;
+            cursor: pointer;
+        }
+        .book-container{
+            width: 500px;
+            background-color: black;
+            padding: 20px;
+            margin-left: 10%;
+            margin-top: 50px;
+            border-radius: 10px;
+            display: inline-block;
+            vertical-align: top;
+            color: white;
+        }
+        .btn2{
+              position: absolute;
+              bottom: 0;
+              right: 0;
+              margin: 30px;
+              border-radius: 50%;
+              width: 55px;
+              height: 55px;
+              font-size: 25px;
+              border: none;
+              outline: none;
+              background: none;
+              background-color:#ff2930;
+              cursor: pointer;
+        }
+        .popup-overlay{
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.5;
+            z-index: 1;
+            display: none;
+        }
+        .popup-box{
+            width: 500px;
+            background-color: #eb484e;
+            z-index: 2;
+            position: absolute;
+            top: 20%;
+            left: 35%;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        .text{
+            font-weight: 500;
+            padding-top: 10px;
+            font-size: 15px;
+            color: black;
+            background: none;
+            width: 98%;
+            border: none;
+            outline: none;
+            padding: 5px;
+            margin: 5px;
+            border-bottom: 2px black solid;
+            margin-right: 30px;
+        }
+        .text1{
+            font-weight: 500;
+            padding-top: 10px;
+            font-size: 15px;
+            color:black;
+            background: none;
+            width: 98%;
+            border: none;
+            outline: none;
+            padding: 5px;
+            margin: 5px;
+            border: 2px black solid;
+            padding-bottom: 20px;
+
+
+        }
+        .btn3{
+            padding: 9px;
+            margin-top: 10px;
+            background-color: black;
+            color: white;
+            outline: none;
+            border:none;
+            cursor: pointer;
+        }
+        .btn3.cancel{
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <h1 style="color: black";>BOOKSKY</h1>
+    </div>
+    <div class="container">
+    <div class="book-container">
+        <h1>Rich Dad Poor Dad</h1>
+        <h4>Robert</h4>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Perspiciatis atque nulla praesentium unde! Corporis, quam omnis voluptates exercitationem commodi illo? Maiores veritatis vitae architecto perferendis sequi excepturi beatae cumque facilis doloribus, atque ab pariatur numquam commodi molestias reprehenderit! Fugiat veniam voluptatibus nesciunt sed iste modi molestias beatae eos maiores vel.</p>
+        <button onclick="deleteboook(event)">Delete</button>
+    </div>
+    <button class="btn2">+</button>
+    </div>
+    <div class="popup-overlay"></div>
+    <div class="popup-box">
+        <h3 class="title">Add Book</h3>
+        <input type="text" placeholder="Book Title" class="text" id="booktitle">
+        <input type="text" placeholder="Book Author" class="text" id="bookauthor"> 
+        <input type="text" placeholder="Short Description..." class="text1" id="Shortdes">      
+        <button class="btn3" id="add">ADD</button>
+        <button class="btn3 cancel" id="cancel">Cancel</button>
+    </div>
+    
+    <script>
+        var popupoverlay=document.querySelector(".popup-overlay");
+        var popupbox=document.querySelector(".popup-box");
+        var popupbutton=document.querySelector(".btn2");
+        var cancelbutton=document.getElementById("cancel");
+    
+        popupbutton.addEventListener("click",function(){
+            popupoverlay.style.display="block"
+            popupbox.style.display="block"
+        })
+        cancelbutton.addEventListener("click",function(){
+            popupoverlay.style.display="none"
+            popupbox.style.display="none"
+        })
+        
+        var container=document.querySelector(".container");
+        var addbutton=document.getElementById("add");
+        var booktitleinput=document.getElementById("booktitle");
+        var bookauthor=document.getElementById("bookauthor");
+        var shortdescription=document.getElementById("Shortdes") 
+        
+        
+            addbutton.addEventListener("click",function(){
+            var div =document.createElement("div");
+            div.setAttribute("class","book-container");
+            div.innerHTML=` <h1>${booktitleinput.value}</h1>
+                <h4>${bookauthor.value}</h4>
+               <p>${shortdescription.value}</p>
+              <button onclick="deleteboook(event)">Delete</button>`
+
+            container.append(div);
+            popupoverlay.style.display="none"
+            popupbox.style.display="none"
+            })
+            function deleteboook(event){
+                    event.target.parentElement.remove()
+            }
+        </script>
+</body>
+</html>
+
+
